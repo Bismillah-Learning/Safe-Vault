@@ -1,0 +1,10 @@
+[Bb]in/
+[Oo]bj/
+.vs/
+.serena/
+.dotnet/
+.packages/
+*.db
+*.db-*
+/Task.txt
+/Activity *.txt

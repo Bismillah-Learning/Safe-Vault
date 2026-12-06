@@ -1,0 +1,49 @@
+@page
+@model Safe_Vault.Pages.IndexModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using System.Security.Claims
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SafeVault</title>
+</head>
+<body>
+<main>
+    <h1>SafeVault</h1>
+    @if (Model.Error is not null)
+    {
+        <p role="alert">@Model.Error</p>
+    }
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>Signed in as @User.Identity.Name (@User.FindFirstValue(ClaimTypes.Email)).</p>
+        @if (User.IsInRole("Admin"))
+        {
+            <p><a href="/admin">Admin dashboard</a></p>
+        }
+        <form method="post" asp-page-handler="Logout">
+            <button type="submit">Log out</button>
+        </form>
+    }
+    else
+    {
+        <h2>Register</h2>
+        <form method="post" asp-page-handler="Register">
+            <label>Username <input name="username" autocomplete="username" minlength="3" maxlength="32" required></label>
+            <label>Email <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+            <label>Password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+            <button type="submit">Register</button>
+        </form>
+        <h2>Log in</h2>
+        <form method="post" asp-page-handler="Login">
+            <label>Username <input name="username" autocomplete="username" maxlength="32" required></label>
+            <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+            <button type="submit">Log in</button>
+        </form>
+    }
+</main>
+</body>
+</html>
